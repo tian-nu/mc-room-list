@@ -1,0 +1,13 @@
+[Unit]
+Description=EasyTier shared relay for PCL room lobby
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/easytier-core --network-name pcl-relay --network-secret CHANGE_ME --hostname pcl-relay --relay-network-whitelist "scaffolding-mc-*"
+Restart=always
+RestartSec=3
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target

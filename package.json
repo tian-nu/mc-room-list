@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node test/api.test.mjs"
+    "test": "node test/api.test.mjs && node test/lobby-code.test.mjs"
   },
   "engines": {
     "node": ">=20"

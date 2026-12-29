@@ -9,7 +9,7 @@ const DEFAULT_PUBLIC_DIR = path.join(__dirname, 'public');
 const MAX_BODY_BYTES = 64 * 1024;
 const ALLOWED_FIELDS = new Set([
   'name', 'host', 'version', 'modpack', 'address', 'port',
-  'players', 'maxPlayers', 'description', 'tags', 'joinCode', 'visibility',
+  'players', 'maxPlayers', 'description', 'tags', 'joinCode', 'visibility', 'kind',
 ]);
 
 class HttpError extends Error {
@@ -129,6 +129,13 @@ function validateRoom(input, { partial = false } = {}) {
       throw new HttpError(400, 'INVALID_FIELD', 'visibility must be public or unlisted');
     }
     output.visibility = visibility;
+  }
+  if (!partial || has('kind')) {
+    const kind = input.kind ?? 'server';
+    if (kind !== 'server' && kind !== 'pcl') {
+      throw new HttpError(400, 'INVALID_FIELD', 'kind must be server or pcl');
+    }
+    output.kind = kind;
   }
   if (!partial || has('tags')) {
     const tags = input.tags ?? [];

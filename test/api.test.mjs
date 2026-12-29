@@ -163,3 +163,21 @@ test('room limit', async () => {
     await app.close();
   }
 });
+
+test('room kind defaults to server and accepts pcl', async () => {
+  const app = await start();
+  try {
+    const legacy = await createRoom(app.base, { name: 'legacy' });
+    assert.equal(legacy.response.status, 201);
+    assert.equal(legacy.data.room.kind, 'server');
+
+    const pcl = await createRoom(app.base, { name: 'pcl-room', kind: 'pcl', joinCode: 'U/AAAA-AAAA-AAAA-AAAA' });
+    assert.equal(pcl.response.status, 201);
+    assert.equal(pcl.data.room.kind, 'pcl');
+
+    const bad = await createRoom(app.base, { name: 'bad', kind: 'other' });
+    assert.equal(bad.response.status, 400);
+  } finally {
+    await app.close();
+  }
+});
